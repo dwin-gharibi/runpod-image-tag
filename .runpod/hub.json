@@ -1,0 +1,68 @@
+{
+  "title": "Runpod Image Tag (WD14 Anime - General ImageNet)",
+  "description": "Serverless image tagger combining WD14 booru/anime taggers (SmilingWolf SwinV2, ConvNeXt, ViT, EVA02) and general image classifiers from Hugging Face (ViT-L Imagenet-21k, BEiT, ConvNeXtV2, EVA02). Returns category-split tags with thresholded scores for anime / SD-prompt workflows, or top-K labels for general classification. Accepts URLs or base64; supports batch inputs.",
+  "type": "serverless",
+  "category": "vision",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 15,
+    "presets": [
+      {
+        "name": "WD14 SwinV2 (Default)",
+        "defaults": {
+          "TAG_MODEL": "SmilingWolf/wd-v1-4-swinv2-tagger-v2",
+          "TAG_ENGINE": "wd14"
+        }
+      },
+      {
+        "name": "WD14 EVA02 Large (Best Anime)",
+        "defaults": {
+          "TAG_MODEL": "SmilingWolf/wd-eva02-large-tagger-v3",
+          "TAG_ENGINE": "wd14"
+        }
+      },
+      {
+        "name": "WD14 ConvNeXt",
+        "defaults": {
+          "TAG_MODEL": "SmilingWolf/wd-v1-4-convnext-tagger-v2",
+          "TAG_ENGINE": "wd14"
+        }
+      },
+      {
+        "name": "General ViT-L Imagenet-21k",
+        "defaults": {
+          "TAG_MODEL": "google/vit-large-patch16-384",
+          "TAG_ENGINE": "general"
+        }
+      },
+      {
+        "name": "General ConvNeXtV2",
+        "defaults": {
+          "TAG_MODEL": "facebook/convnextv2-large-22k-384",
+          "TAG_ENGINE": "general"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "TAG_MODEL",
+        "input": {
+          "name": "Tag Model",
+          "type": "string",
+          "description": "Default model to load. WD14 family: 'SmilingWolf/wd-v1-4-swinv2-tagger-v2', 'SmilingWolf/wd-v1-4-convnext-tagger-v2', 'SmilingWolf/wd-v1-4-vit-tagger-v2', 'SmilingWolf/wd-eva02-large-tagger-v3'. General: 'google/vit-large-patch16-384', 'microsoft/beit-large-patch16-512', 'facebook/convnextv2-large-22k-384', 'timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k'.",
+          "default": "SmilingWolf/wd-v1-4-swinv2-tagger-v2"
+        }
+      },
+      {
+        "key": "TAG_ENGINE",
+        "input": {
+          "name": "Tag Engine",
+          "type": "string",
+          "description": "Engine family: 'wd14' (anime/booru tagger, ONNX), 'general' (HF AutoModelForImageClassification), or 'auto' (infer from model name or task).",
+          "default": "wd14"
+        }
+      }
+    ]
+  }
+}

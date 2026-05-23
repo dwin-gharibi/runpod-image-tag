@@ -1,0 +1,120 @@
+{
+  "tests": [
+    {
+      "name": "wd14_default_tag_anime",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sword_Art_Online_logo.svg/640px-Sword_Art_Online_logo.svg.png",
+        "engine": "wd14",
+        "model": "SmilingWolf/wd-v1-4-swinv2-tagger-v2",
+        "task": "tag"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "wd14_high_character_threshold",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sword_Art_Online_logo.svg/640px-Sword_Art_Online_logo.svg.png",
+        "engine": "wd14",
+        "task": "tag",
+        "model": "SmilingWolf/wd-v1-4-swinv2-tagger-v2",
+        "character_threshold": 0.95,
+        "general_threshold": 0.5
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "wd14_comma_format_prompt_string",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sword_Art_Online_logo.svg/640px-Sword_Art_Online_logo.svg.png",
+        "engine": "wd14",
+        "task": "tag",
+        "model": "SmilingWolf/wd-v1-4-swinv2-tagger-v2",
+        "comma_format": true,
+        "include_ratings": false
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "general_classify_photo",
+      "input": {
+        "image_url": "https://ultralytics.com/images/bus.jpg",
+        "engine": "general",
+        "task": "classify",
+        "model": "google/vit-large-patch16-384"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "general_classify_top_k_3",
+      "input": {
+        "image_url": "https://ultralytics.com/images/bus.jpg",
+        "engine": "general",
+        "task": "classify",
+        "model": "google/vit-large-patch16-384",
+        "classify_top_k": 3
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "wd14_batch_images",
+      "input": {
+        "image_urls": [
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sword_Art_Online_logo.svg/640px-Sword_Art_Online_logo.svg.png",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Sample_text.png/640px-Sample_text.png"
+        ],
+        "engine": "wd14",
+        "task": "tag",
+        "model": "SmilingWolf/wd-v1-4-swinv2-tagger-v2",
+        "comma_format": true
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "wd14_eva02_large",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sword_Art_Online_logo.svg/640px-Sword_Art_Online_logo.svg.png",
+        "engine": "wd14",
+        "task": "tag",
+        "model": "SmilingWolf/wd-eva02-large-tagger-v3",
+        "general_threshold": 0.35,
+        "character_threshold": 0.85
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "wd14_categories_full_split",
+      "input": {
+        "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Sword_Art_Online_logo.svg/640px-Sword_Art_Online_logo.svg.png",
+        "task": "categories",
+        "model": "SmilingWolf/wd-v1-4-convnext-tagger-v2",
+        "general_threshold": 0.35,
+        "character_threshold": 0.85
+      },
+      "timeout": 180000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "TAG_MODEL",
+        "value": "SmilingWolf/wd-v1-4-swinv2-tagger-v2"
+      },
+      {
+        "key": "TAG_ENGINE",
+        "value": "wd14"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
